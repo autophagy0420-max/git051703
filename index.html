@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교실 청소당번 뽑기</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts에서 깔끔한 폰트 불러오기 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🧹 우리반의 청소당번 뽑기</h1>
+            <p>이름을 입력하고 오늘 청소를 담당할 당번을 공정하게 뽑아보세요!</p>
+        </header>
+
+        <main>
+            <!-- 입력 섹션 -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="nameInput">추천 명단 (쉼표나 줄바꿈으로 구분)</label>
+                    <textarea id="nameInput" placeholder="예: 김철수, 이영희, 박민수, 정지원"></textarea>
+                </div>
+                <div class="settings-group">
+                    <label for="countInput">뽑을 인원수</label>
+                    <input type="number" id="countInput" min="1" value="1">
+                </div>
+                <button id="pickBtn" class="btn primary-btn">✨ 당번 추첨 시작!</button>
+            </section>
+
+            <!-- 디스플레이 & 결과 섹션 -->
+            <section class="display-section">
+                <!-- 룰렛 애니메이션 효과가 나타날 공간 -->
+                <div id="rouletteWheel" class="roulette-wheel">
+                    <div id="rouletteTarget">?</div>
+                </div>
+
+                <!-- 최종 결과 발표 공간 -->
+                <div id="resultArea" class="result-area hidden">
+                    <h2>🎉 오늘의 청소 당번 🎉</h2>
+                    <div id="winnerList" class="winner-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
